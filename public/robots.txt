@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://costeels.github.io/ai-citations/sitemap.xml

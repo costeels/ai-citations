@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кого цитируют нейросети в поиске: открытый датасет ответов Алисы и Google AI Overview</title>
+<meta name="description" content="5 000 запросов, 13 965 ответов Google AI Overview и Алисы, 119 644 ссылки-источника. Рейтинги сайтов по восьми нишам, полные тексты ответов, CSV и JSONL, лицензия CC BY 4.0.">
+<link rel="canonical" href="{{SITE}}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Кого цитируют нейросети в поиске: открытый датасет">
+<meta property="og:description" content="Ответы Google AI Overview и Алисы по 5 000 запросам с источниками. CSV и JSONL, CC BY 4.0.">
+<meta property="og:url" content="{{SITE}}">
+<meta property="og:image" content="{{SITE}}img/ai-citations-answer-rate.png">
+<script type="application/ld+json">
+{{JSONLD}}
+</script>
+<style>
+:root{--bg:#fbfaf7;--ink:#16181d;--muted:#5d6472;--line:#e3e0d8;--panel:#fff;--g:#2f6fed;--y:#e0412b;--accent:#16181d;--mark:#fff1b8}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "PT Serif",Georgia,"Times New Roman",serif}
+.sans,h1,h2,h3,table,nav,.btn,.kpi,input,summary,figcaption,.dim,code,footer{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--g)}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line);font-size:14px}
+header.top .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+header.top a{color:var(--ink);text-decoration:none}
+header.top nav a{margin-left:18px;color:var(--muted)}
+.hero{padding:56px 0 28px}
+.eyebrow{font:600 12px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+h1{font-size:44px;line-height:1.1;letter-spacing:-.02em;margin:0 0 18px;max-width:17em}
+.lead{font-size:20px;color:#2c3039;max-width:40em;margin:0 0 30px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink);border-bottom:1px solid var(--line);margin:0 0 28px}
+.kpi{padding:16px 14px 14px 0}
+.kpi b{display:block;font-size:34px;line-height:1.1;letter-spacing:-.02em;font-weight:700}
+.kpi span{font-size:14px;color:var(--muted)}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 18px;border:1px solid var(--ink);border-radius:6px;font-weight:600;font-size:15px;color:var(--ink);text-decoration:none;background:transparent}
+.btn.primary{background:var(--ink);color:#fff}
+.btn:hover{opacity:.85}
+section{padding:40px 0;border-top:1px solid var(--line)}
+h2{font-size:28px;line-height:1.2;margin:0 0 14px;letter-spacing:-.01em}
+h3{font-size:18px;margin:0}
+p{margin:0 0 14px;max-width:42em}
+.dim{color:var(--muted);font-size:14px}
+ul.facts{padding:0;margin:18px 0 0;list-style:none;max-width:46em}
+ul.facts li{padding:12px 0;border-bottom:1px solid var(--line)}
+ul.facts b{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+figure{margin:26px 0 0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.d{font-weight:500}
+.nowrap{white-space:nowrap}
+table.top td.n{position:relative;width:110px}
+.bar{position:absolute;right:58px;top:50%;height:6px;width:calc(var(--w) * .5);max-width:50px;transform:translateY(-50%);background:currentColor;opacity:.18;border-radius:3px}
+table.top td:nth-child(3){color:var(--g)}
+table.top td:nth-child(5){color:var(--y)}
+details.niche{border-bottom:1px solid var(--line)}
+details.niche summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 0;flex-wrap:wrap}
+details.niche summary::-webkit-details-marker{display:none}
+details.niche summary h3::before{content:"+";display:inline-block;width:20px;color:var(--muted)}
+details.niche[open] summary h3::before{content:"−"}
+details.niche table{margin:0 0 18px}
+.search{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px;margin-top:18px}
+.search form{display:flex;gap:10px;flex-wrap:wrap}
+.search input{flex:1 1 260px;font-size:17px;padding:11px 14px;border:1px solid #c9c5ba;border-radius:6px;background:#fff}
+.search input:focus{outline:2px solid var(--g);outline-offset:1px}
+.search .btn{cursor:pointer}
+#res{margin-top:16px}
+#res .head{display:flex;gap:14px;flex-wrap:wrap;align-items:baseline;margin-bottom:6px}
+#res .head b{font-size:20px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+#res td.g{color:var(--g)}#res td.y{color:var(--y)}
+#res tr.all td{font-weight:600;border-top:2px solid var(--line)}
+.sugg{margin-top:8px;font-size:14px}
+.sugg a{margin-right:12px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+td.md5 code{font-size:11px;color:var(--muted)}
+code{font-size:.88em;background:#f0ede5;padding:1px 5px;border-radius:4px}
+td.md5 code{background:none;padding:0}
+dl.fields{display:grid;grid-template-columns:200px 1fr;gap:6px 16px;margin:12px 0 22px;font-size:15px}
+dl.fields dt{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;padding-top:2px}
+dl.fields dd{margin:0}
+blockquote{margin:14px 0;padding:14px 18px;background:var(--panel);border-left:3px solid var(--ink);font-size:16px}
+footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:14px;color:var(--muted)}
+footer a{color:var(--muted)}
+@media (max-width:720px){
+  body{font-size:16px}
+  h1{font-size:31px}
+  .lead{font-size:18px}
+  .kpis{grid-template-columns:1fr 1fr}
+  .kpi b{font-size:26px}
+  dl.fields{grid-template-columns:1fr}
+  dl.fields dd{margin-bottom:8px}
+  header.top nav a{margin:0 14px 0 0}
+  .bar{display:none}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a href="https://pr-cy.ru/"><b>PR-CY</b> · открытые данные</a>
+  <nav><a href="#search">Найти сайт</a><a href="#niches">Лидеры по нишам</a><a href="#files">Файлы</a><a href="#method">Методика</a></nav>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <div class="eyebrow">Датасет · версия 2.0 · сбор 17–20 ноября 2026 · CC BY 4.0</div>
+  <h1>Кого цитируют нейросети в поиске Яндекса и Google</h1>
+  <p class="lead">Мы задали Google и Яндексу 5 000 популярных запросов из восьми ниш и сохранили ответы нейросетей вместе со всеми ссылками-источниками: блок AI Overview в Google и ответ Алисы в поиске Яндекса. Данные открыты целиком, их можно скачать и пересчитать.</p>
+  <div class="kpis">
+    <div class="kpi"><b>5 000</b><span>запросов из Вордстата</span></div>
+    <div class="kpi"><b>13 965</b><span>выдач с ответом или без</span></div>
+    <div class="kpi"><b>119 644</b><span>ссылки-источника</span></div>
+    <div class="kpi"><b>8</b><span>ниш, 2 города, 2 устройства</span></div>
+  </div>
+  <div class="cta">
+    <a class="btn primary" href="#files">Скачать данные</a>
+    <a class="btn" href="#search">Проверить свой сайт</a>
+    <a class="btn" href="{{ARTICLE}}">Статья с выводами</a>
+  </div>
+</div>
+
+<section id="search"><div class="wrap">
+  <h2>Есть ли ваш сайт в ответах нейросетей</h2>
+  <p>Введите домен второго уровня. Покажем, в какой доле ответов по каждой нише он встречается. Срез: Москва, десктоп, все 5 000 запросов.</p>
+  <div class="search sans">
+    <form id="f" autocomplete="off">
+      <input id="q" type="text" inputmode="url" placeholder="например, banki.ru" aria-label="Домен">
+      <button class="btn primary" type="submit">Найти</button>
+    </form>
+    <div class="sugg dim">Примеры: <a href="#d=banki.ru">banki.ru</a><a href="#d=dzen.ru">dzen.ru</a><a href="#d=youtube.com">youtube.com</a><a href="#d=consultant.ru">consultant.ru</a><a href="#d=vc.ru">vc.ru</a></div>
+    <div id="res" aria-live="polite"></div>
+  </div>
+  <p class="dim" style="margin-top:12px">Поддомены сведены к домену: blog.domclick.ru считается как domclick.ru. Исключения: сервисы Яндекса и Mail.ru (market.yandex.ru, hi-tech.mail.ru) и сайты на gov.ru.</p>
+</div></section>
+
+<section id="facts"><div class="wrap">
+  <h2>Главное</h2>
+  <ul class="facts">
+    <li><b>Ответы достаются узкому кругу сайтов.</b> Половина всех упоминаний в Google приходится на 245 сайтов из 7 240, у Алисы на 135 из 6 496.</li>
+    <li><b>Google отвечает почти всегда, Алиса выборочно.</b> Ответ нейросети был в 94 % выдач Google и в 75 % выдач Яндекса. На коммерческие запросы Алиса отвечает в 64 % случаев, на информационные в 90 %.</li>
+    <li><b>У каждой ниши свой главный источник.</b> banki.ru есть в 61 % ответов Google и 74 % ответов Алисы про финансы, consultant.ru в 39 % и 58 % ответов на юридические вопросы.</li>
+    <li><b>Алиса и Google опираются на разные сайты.</b> По одному и тому же запросу их списки источников совпадают в среднем на 16 %, в каждом десятом запросе общих сайтов нет.</li>
+    <li><b>Google любит YouTube, Алиса любит Дзен.</b> YouTube есть в 18 % ответов Google и в 1 % ответов Алисы, Дзен в 11 % ответов Алисы и в 0,8 % ответов Google.</li>
+    <li><b>Регион почти ничего не меняет, устройство в Google меняет многое.</b> Источники в Петербурге и Москве совпадают на 58 % у Google и на 73 % у Алисы. Мобильная выдача Google совпадает с десктопной на 40 %.</li>
+  </ul>
+  <figure>
+    <img src="img/ai-citations-answer-rate.png" width="1200" height="675" loading="lazy" alt="Доля запросов с ответом нейросети по нишам: Google отвечает на 86–98 % запросов, Алиса на 50–87 %">
+    <figcaption>Доля запросов, на которые нейросеть ответила, по нишам. Москва, десктоп.</figcaption>
+  </figure>
+  <figure>
+    <img src="img/ai-citations-regions-devices.png" width="1200" height="675" loading="lazy" alt="Совпадение источников между Москвой и Петербургом, десктопом и мобильной выдачей">
+    <figcaption>Совпадение источников между городами и устройствами, подвыборка 1 000 запросов.</figcaption>
+  </figure>
+</div></section>
+
+<section id="niches"><div class="wrap">
+  <h2>Лидеры по нишам</h2>
+  <p>Доля ответов, в которых сайт встречается хотя бы раз. 61 % значит, что сайт есть в 61 ответе из 100 в этой нише. Москва, десктоп. Полный рейтинг с хвостом в файле <code>domains</code>.</p>
+  {{TOP_TABLES}}
+</div></section>
+
+<section id="files"><div class="wrap">
+  <h2>Файлы</h2>
+  <p>CSV в UTF-8 с BOM, разделитель запятая. JSONL с теми же данными, булевы поля true/false, частотность числом. Файлы лежат на сервере PR-CY. Описание полей есть в <a href="{{S3}}README.txt">README.txt</a>, контрольные суммы в <a href="{{S3}}MD5SUMS.txt">MD5SUMS.txt</a>.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Файл</th><th>Что внутри</th><th>Строк</th><th>Скачать</th><th>MD5 (csv / jsonl)</th></tr></thead>
+    <tbody>
+{{FILES}}
+    </tbody>
+  </table></div>
+  <p class="dim" style="margin-top:14px">Загрузка всего набора одной командой:</p>
+  <pre class="sans" style="background:#f0ede5;padding:12px 14px;border-radius:6px;overflow-x:auto;font-size:13px"><code style="background:none;padding:0">for f in queries answers sources domains pages; do curl -O {{S3}}$f.csv; done</code></pre>
+</div></section>
+
+<section id="fields"><div class="wrap">
+  <h2>Поля</h2>
+  <h3>queries</h3>
+  <dl class="fields">
+    <dt>query_id</dt><dd>q0001…q5000</dd>
+    <dt>niche, intent</dt><dd>ниша; info, если в запросе есть вопросительные маркеры (как, что, сколько, почему, где, можно ли), иначе commercial</dd>
+    <dt>wordstat_monthly</dt><dd>показов в месяц по России</dd>
+    <dt>in_subsample</dt><dd>входит ли запрос в подвыборку для Петербурга и мобильной выдачи</dd>
+    <dt>google_msk_desktop …</dt><dd>статус по каждому срезу: ai_answer, no_ai_answer, not_collected, not_in_slice</dd>
+  </dl>
+  <h3>answers</h3>
+  <dl class="fields">
+    <dt>answer_id</dt><dd>&lt;query_id&gt;-&lt;g|y&gt;-&lt;срез&gt;</dd>
+    <dt>engine</dt><dd>google_ai_overview или yandex_alice</dd>
+    <dt>region, device</dt><dd>Москва или Санкт-Петербург; desktop или mobile</dd>
+    <dt>has_ai_answer</dt><dd>был ли в выдаче ответ нейросети</dd>
+    <dt>sources_count</dt><dd>число уникальных ссылок-источников</dd>
+    <dt>answer_markdown</dt><dd>текст ответа в Markdown</dd>
+  </dl>
+  <h3>sources</h3>
+  <dl class="fields">
+    <dt>position</dt><dd>порядковый номер ссылки в ответе, с 1</dd>
+    <dt>url, domain</dt><dd>адрес без якоря; домен второго уровня</dd>
+    <dt>source_type</dt><dd>business, aggregator, marketplace, media, ugc, gov, wiki, reference</dd>
+    <dt>page_type</dt><dd>статья, карточка товара, продукт банка, услуга, видео, главная, объявление, другое</dd>
+    <dt>source_origin</dt><dd>source_list (список источников) или answer_link (ссылка в тексте ответа)</dd>
+  </dl>
+  <h3>domains и pages</h3>
+  <dl class="fields">
+    <dt>rank</dt><dd>место по answers_cited, при равенстве по алфавиту</dd>
+    <dt>answers_cited</dt><dd>в скольких ответах с ИИ-блоком встречается домен или страница, один раз на ответ</dd>
+    <dt>answers_total, share</dt><dd>ответов с ИИ-блоком в срезе; answers_cited / answers_total</dd>
+  </dl>
+</div></section>
+
+<section id="method"><div class="wrap">
+  <h2>Методика</h2>
+  <ul class="facts">
+    <li><b>Запросы.</b> 5 000, по 625 в нише: медицина, финансы, электроника и бытовая техника, недвижимость и ремонт, авто, туризм, образование, юридические вопросы. Все из Вордстата, от 1 500 показов в месяц. 592 отобраны вручную, остальные из вложенных фраз по 20 исходным фразам на нишу. Без навигационных запросов с брендами и названий других городов.</li>
+    <li><b>Срезы.</b> Москва, десктоп: все 5 000 запросов. Санкт-Петербург, десктоп и Москва, мобильная выдача: подвыборка 1 000 запросов, по 125 на нишу, случайный отбор.</li>
+    <li><b>Сбор.</b> Текст ответа и все ссылки-источники в порядке показа. Регионы Google 1011969 и 1012040, Яндекса 213 и 2, язык ru. Выдачу не удалось получить по 5 запросам в Google и 8 в Яндексе.</li>
+    <li><b>Мобильная Алиса.</b> Отдельный список источников на мобильном Яндекс почти не показывает (50 из 733 ответов), поэтому там взяты ссылки из текста ответа. Мобильную и десктопную Алису сравнивали тоже по ссылкам в тексте.</li>
+    <li><b>Совпадение источников.</b> Коэффициент Жаккара: общие домены, делённые на все домены двух ответов, среднее по запросам, где ответили оба поисковика.</li>
+    <li><b>Ограничения.</b> Ответы нейросетей меняются со временем, это срез на 17–20 ноября 2026. Тип сайта взят из ручного словаря; домены вне словаря отнесены к business.</li>
+  </ul>
+  <p style="margin-top:18px">Сбор сделан инструментом PR-CY <a href="{{TOOL}}">проверки бренда в ответах нейросетей</a>. Разбор по нишам с площадками, где компании стоит разместиться, есть в <a href="{{ARTICLE}}">статье</a>.</p>
+</div></section>
+
+<section id="cite"><div class="wrap">
+  <h2>Как ссылаться</h2>
+  <p>Лицензия <a href="https://creativecommons.org/licenses/by/4.0/deed.ru">CC BY 4.0</a>: данные можно использовать, пересчитывать и публиковать, в том числе в коммерческих целях, со ссылкой на источник.</p>
+  <blockquote class="sans">PR-CY. Кого цитируют нейросети в поиске: ответы Google AI Overview и Алисы с источниками. Версия 2.0. Ноябрь 2026. {{SITE}}</blockquote>
+  <p class="dim">Нашли ошибку или посчитали что-то интересное на этих данных? Напишите в <a href="{{REPO}}/issues">issues репозитория</a>.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  Данные: <a href="https://pr-cy.ru/">PR-CY</a>, 2026 · <a href="{{ARTICLE}}">Статья</a> · <a href="{{REPO}}">Репозиторий</a> · Исходный код страницы и сводные файлы в репозитории, полный набор на сервере PR-CY
+</div></footer>
+
+<script>
+(function(){
+  var NICHES={{NICHES_JSON}}, TYPES={{TYPES_JSON}};
+  var idx=null, loading=null;
+  var res=document.getElementById('res'), q=document.getElementById('q');
+  function load(){ if(idx) return Promise.resolve(idx); if(!loading) loading=fetch('domains-msk-desktop.json').then(function(r){return r.json()}).then(function(j){idx=j;return j}); return loading; }
+  function norm(s){ s=(s||'').trim().toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').split(/[\/?#]/)[0]; return s; }
+  function pct(c,t){ if(!c||!t) return '—'; var v=c/t*100; return (v<1? v.toFixed(1).replace('.',','):Math.round(v))+'&nbsp;%'; }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]}); }
+  function find(d){
+    if(idx.domains[d]) return d;
+    var parts=d.split('.'); // sub.domain.ru → domain.ru
+    while(parts.length>2){ parts.shift(); var k=parts.join('.'); if(idx.domains[k]) return k; }
+    return null;
+  }
+  function render(raw){
+    var d=norm(raw); if(!d){ res.innerHTML=''; return; }
+    res.innerHTML='<span class="dim">Загружаю…</span>';
+    load().then(function(){
+      var k=find(d);
+      if(!k){ res.innerHTML='<p><b>'+esc(d)+'</b> не встречается в ответах ни Google, ни Алисы по 5 000 запросам выборки (Москва, десктоп).</p>'; return; }
+      var r=idx.domains[k], rows='';
+      idx.niches.forEach(function(n,ni){
+        var g=r.c['0'+ni]||0, y=r.c['1'+ni]||0;
+        var tg=idx.totals[idx.engines[0]][n], ty=idx.totals[idx.engines[1]][n];
+        rows+='<tr'+(n==='all'?' class="all"':'')+'><td>'+esc(NICHES[n])+'</td><td class="n g">'+pct(g,tg)+'</td><td class="n dim">'+(g||'')+'</td><td class="n y">'+pct(y,ty)+'</td><td class="n dim">'+(y||'')+'</td></tr>';
+      });
+      var rg=r.r['0'], ry=r.r['1'];
+      res.innerHTML='<div class="head"><b>'+esc(k)+'</b><span class="dim">'+esc(TYPES[r.t]||r.t)+'</span>'+
+        '<span class="dim">место среди всех сайтов: Google '+(rg?rg:'—')+', Алиса '+(ry?ry:'—')+'</span></div>'+
+        (k!==d?'<p class="dim">Показан домен '+esc(k)+': поддомены сведены к нему.</p>':'')+
+        '<div class="scroll"><table><thead><tr><th>Ниша</th><th>Google</th><th>ответов</th><th>Алиса</th><th>ответов</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+    }).catch(function(){ res.innerHTML='<p>Не удалось загрузить индекс. Обновите страницу.</p>'; });
+  }
+  document.getElementById('f').addEventListener('submit',function(e){ e.preventDefault(); var d=norm(q.value); if(d){ history.replaceState(null,'','#d='+encodeURIComponent(d)); } render(q.value); });
+  function fromHash(){ var m=location.hash.match(/^#d=(.+)$/); if(m){ var d=decodeURIComponent(m[1]); q.value=d; render(d); document.getElementById('search').scrollIntoView(); } }
+  window.addEventListener('hashchange',fromHash); fromHash();
+})();
+</script>
+</body>
+</html>
